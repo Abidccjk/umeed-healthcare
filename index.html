@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Umeed Healthcare</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background-color: #f9f9f9;
+      color: #1f2937;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* HEADER */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #0f766e;
+      padding: 15px 40px;
+      color: white;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: bold;
+    }
+
+    .logo span {
+      color: #d1fae5;
+    }
+
+    .nav a {
+      margin-left: 20px;
+      color: white;
+      font-weight: 500;
+    }
+
+    /* HERO */
+    .hero {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      padding: 60px 40px;
+      background: url('https://i.ibb.co/7Kp3cRt/healthcare.jpg') no-repeat center center;
+      background-size: 200px;
+      color: #14ab9e;
+    }
+
+    .hero-text {
+      flex: 1 1 500px;
+    }
+
+    .hero-text h1 {
+      font-size: 36px;
+      margin-bottom: 10px;
+    }
+
+    .hero-text p {
+      font-size: 18px;
+      margin-bottom: 20px;
+    }
+
+    .hero-text button {
+      background-color: #0f766e;
+      color: white;
+      padding: 12px 25px;
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    /* SERVICES */
+    .services {
+      padding: 60px 40px;
+      text-align: center;
+    }
+
+    .services h2 {
+      font-size: 28px;
+      margin-bottom: 20px;
+      color: #0f766e;
+    }
+
+    .service-cards {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .service-card {
+      background-color: white;
+      width: 19%;
+      padding: 10px;
+      border-radius: 10px;
+      text-align: center;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+    }
+
+    .service-card img {
+      width: 100%;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 10px 10px 0 0;
+    }
+
+    .service-card p {
+      margin-top: 10px;
+      font-weight: 500;
+    }
+
+    /* FORM & UPDATES */
+    .form-updates {
+      display: flex;
+      justify-content: space-between;
+      padding: 40px;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .form-container, .updates-container {
+      background-color: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+    }
+
+    .form-container {
+      flex: 0 0 60%;
+    }
+
+    .form-container h2 {
+      color: #0f766e;
+      margin-bottom: 15px;
+    }
+
+    .form-container input, .form-container select {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    .form-container button {
+      background-color: #0f766e;
+      color: white;
+      padding: 12px 25px;
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+      border-radius: 5px;
+    }
+
+    .updates-container {
+      flex: 0 0 35%;
+    }
+
+    .updates-container h3 {
+      margin-bottom: 15px;
+      color: #0f766e;
+    }
+
+    .updates-container ul {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .updates-container li {
+      margin-bottom: 10px;
+    }
+
+    /* TEAM */
+    .team {
+      padding: 60px 40px;
+      text-align: center;
+    }
+
+    .team h2 {
+      color: #0f766e;
+      margin-bottom: 30px;
+    }
+
+    .team-cards {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .team-card {
+      background-color: white;
+      width: 23%;
+      border-radius: 10px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+      text-align: center;
+      padding: 10px;
+    }
+
+    .team-card img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 10px 10px 0 0;
+    }
+
+    .team-card p {
+      margin-top: 10px;
+      font-weight: 500;
+    }
+
+    /* FOOTER */
+    footer {
+      background-color: #0f766e;
+      color: white;
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    footer p {
+      margin: 0;
+    }
+
+    footer a {
+      color: white;
+    }
+
+    /* RESPONSIVE */
+    @media screen and (max-width: 1024px) {
+      .service-card { width: 30%; }
+      .team-card { width: 45%; }
+      .form-container, .updates-container { flex: 0 0 100%; }
+    }
+
+    @media screen and (max-width: 768px) {
+      .service-card { width: 45%; }
+      .hero-text h1 { font-size: 28px; }
+      .hero-text p { font-size: 16px; }
+      .team-card { width: 100%; }
+    }
+
+    @media screen and (max-width: 480px) {
+      .service-card { width: 100%; }
+      .hero { padding: 40px 20px; }
+      .hero-text h1 { font-size: 22px; }
+      .hero-text p { font-size: 14px; }
+      .header { flex-direction: column; align-items: flex-start; gap: 10px; }
+      .nav a { margin-left: 0; margin-right: 10px; }
+    }
+
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="header">
+    <div class="logo">Umeed <span>Healthcare</span></div>
+    <nav class="nav">
+      <a href=>Home</a>
+      <a href=>Services</a>
+      <a href=>Team</a>
+      <a href=>Contact</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Compassionate Home Health Care Services</h1>
+      <p>Where Care Begins with Hope</p>
+      <img src="c:\Users\DELL\OneDrive\Desktop\umeed healthcare\frontend\images\IMG-20260106-WA0030.jpg"/>
+    <button>Book an Appointment</button>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+   <section>Expert Staff</section>
+   <img src="c:\Users\DELL\OneDrive\Desktop\umeed healthcare\frontend\images\favicon-16x16.png" alt="Expert Staff">
+   <section>24/7</section>
+   <img src="c:\Users\DELL\OneDrive\Desktop\umeed healthcare\frontend\images\favicon-32x32.png" alt="24/7">
+   <section>Medical Equipments Rental</section>
+   <img src="c:\Users\DELL\OneDrive\Desktop\umeed healthcare\frontend\images\favicon-32x32.png" alt="Medical Equipments Rental">
+  <section class="services">
+    <h2>Our Services</h2>
+    <div class="service-cards">
+      <div class="service-card">
+        <img src="c:\Users\DELL\OneDrive\Desktop\umeed healthcare\frontend\images\IMG-20260106-WA0030.jpg" alt="Home Nursing">
+        <p>Home Nursing Care</p>
+      </div>
+      <div class="service-card">
+        <img src="c:\Users\DELL\OneDrive\Desktop\umeed healthcare\frontend\images\IMG-20260106-WA0035.jpg" alt="Physiotherapy">
+        <p>Physiotherapy at Home</p>
+      </div>
+      <div class="service-card">
+        <img src="c:\Users\DELL\OneDrive\Desktop\umeed healthcare\frontend\images\IMG-20260106-WA0033.jpg" alt="Elder Care">
+        <p>Elderly Care & Assistance</p>
+      </div>
+      <div class="service-card">
+        <img src="c:\Users\DELL\OneDrive\Desktop\umeed healthcare\frontend\images\IMG-20260106-WA0031.jpg" alt="Mother & Child">
+        <p>Mother & Child Care</p>
+      </div>
+      <div class="service-card"> 
+        <img src="c:\Users\DELL\OneDrive\Desktop\umeed healthcare\frontend\images\IMG-20260106-WA0034.jpg" alt="Medical Equipment">
+        <p>Medical Equipment Rental</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FORM & LATEST UPDATES -->
+  <section class="form-updates">
+    <div class="form-container">
+      <h2>Get Care at Home</h2>
+      <input type="text" placeholder="Full Name">
+      <input type="text" placeholder="Phone Number">
+      <select>
+        <option>Service Required</option>
+        <option>Nursing care</option>
+        <option>Diagnostics</option>
+        <option>Lab Test</option>
+        <option>Physiotherapy</option>
+        <option>Diabetic Care</option>
+        <option>Medical Equipment</option>
+        <option>Tele Consultation</option>
+        <option>Elderly Care</option>
+      </select>
+        <div class="form-group">
+                    <label>Date</label>
+                    <input type="date">
+                </div>
+
+                <div class="form-group">
+                    <label>Time</label>
+                    <input type="time">
+                </div>
+                <div class="form-group">
+                    <label>Address</label>
+                    <input type="text">
+                </div>
+      <select>
+        <option>State/UT</option>
+        <option>Jammu & Kashmir</option>
+      </select>
+      <select>
+        <options>Anantanag</options>
+        <option>District</option>
+        <option>Bandipora</option>
+        <option>Baramulla</option>
+        <option>Budgam</option>
+        <option>Doda</option>
+        <option>Ganderbal</option>
+        <option>Kupwara</option>
+        <option>Kishtawar</option>
+        <option>Kulgam</option>
+        <option>Kathua</option>
+        <option>Poonch</option>
+        <option>Pulwama</option>
+        <option>Rajouri</option>
+        <option>Reasi</option>
+        <option>Ramban</option>
+        <option>Srinagar</option>
+        <option>Shopian</option>
+        <option>Udhampur</option>
+        <option>Jammu</option>
+        <option>Samba</option>
+      </select>
+        <input type="number" placeholder="Pincode">
+      <button>submit</button>
+    </div>
+    <div class="updates-container">
+      <h3>Latest Updates</h3>
+      <ul>
+        <li>24/7 Nursing services available</li>
+        <li>Experienced professionals at your doorstep</li>
+        <li>Medical equipment rental available</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section class="team">
+    <h2>Meet Our Team</h2>
+    <div class="team-cards">
+      <div class="team-card">
+        <img src="c:\Users\DELL\OneDrive\Desktop\umeed healthcare\frontend\images\IMG-20260106-WA0056.jpg" alt="Nurse Abid">
+        <p>Abid Shafi</p>
+      </div>
+      <div class="team-card">
+        <img src="c:\Users\DELL\OneDrive\Desktop\umeed healthcare\frontend\images\IMG-20260106-WA0054.jpg" alt="Caregiver Rabia">
+        <p>Rabia Shafi</p>
+      </div>
+      <div class="team-card">
+        <img src="c:\Users\DELL\OneDrive\Desktop\umeed healthcare\frontend\images\IMG-20260106-WA0053.jpg" alt="Physiotherapist Rafiya ">
+        <p>Rafiya Rafiq</p>
+      </div>
+      <div class="team-card">
+        <img src="c:\Users\DELL\OneDrive\Desktop\umeed healthcare\frontend\images\IMG-20260106-WA0055.jpg" alt="Nurse Khateejah">
+        <p>Khateejah binte Abid</p>
+      </div>
+    </div>
+  </section>
+  <!--floating buttons---->
+  <div class="floating buttons">
+    <a href="https://wa.me/9622692821"
+    class="whatsapp-btn"
+    target="blank"></a>
+    <a href="tel:+9622692821"
+    class="call-btn"></a>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2026 Umeed Healthcare</p>
+    <p>📞 <a href="tel:+911234567890">+91 8803 984 934</a></p>
+    <p><a href=>Terms & Conditions</a></p>
+  </footer>
+</body>
+</html>
